@@ -1,0 +1,13 @@
+I started learning Python in December. The plan was simple: learn one topic, write
+a small program for it, and then move to the next topic. Some topics were easy, like
+strings and lists. Some topics were hard, like decorators and closures, and I had to
+read them two or three times.
+
+The best part of Python is that the code is easy to read. When I come back to my own
+code after a week, I still understand it. The worst part was the first week, when I
+did not know why my program was not working. Now I read the error message first, and
+most of the time the error message tells me where the problem is.
+
+My next plan is to use Python in a real project. I want to build an API, save data in a
+database, and write tests for my code. Learning never stops, but every small program
+makes the next one easier.

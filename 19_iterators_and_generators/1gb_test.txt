@@ -1,0 +1,37 @@
+My test on a 1 GB log file (11-Dec-2026)
+----------------------------------------
+
+python make_log.py 25000000     -> big.log, 25,000,000 lines, 1,008,130,461 bytes (took about 4 min)
+python log_reader.py
+
+File: big.log (961 MB)
+
+Errors found:
+  Database timeout     626,272
+  File not found       625,351
+  Payment failed       624,827
+  Permission denied    624,622
+  TOTAL                2,501,072
+
+Generator way:  peak memory 155 KB, took 76.5 sec
+readlines way:  skipped, the file is too big to load into memory at once
+
+I also watched the python process in Windows while it was running:
+peak RAM of the whole process = 13.7 MB, for a 961 MB file.
+
+
+Compare with the small file (python make_log.py -> 500,000 lines, 19 MB):
+Generator way:  peak memory 155 KB     <- same as the 1 GB file, memory is flat
+readlines way:  peak memory 43428 KB   (about 43 MB, more than double the file size)
+So readlines on the 1 GB file would need more than 2 GB of RAM.
+
+
+Why memory stays flat:
+- read_lines() gives ONE line, only_errors() checks it, get_message() cuts it,
+  count_messages() adds 1 to the dict, and then that line is thrown away.
+- Only then the next line is read. So at any moment there is just one line in memory.
+- The only thing that grows is the counts dict, and it has just 4 keys.
+- readlines() is different: it puts ALL lines in a list first, so memory grows
+  with the file size.
+
+(It takes 76 sec because tracemalloc slows python down, it records every memory allocation.)

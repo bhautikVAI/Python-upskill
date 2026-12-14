@@ -1,0 +1,5 @@
+Python is easy to read and easy to write.
+I started learning Python this month.
+Every day I write a small program and learn something new.
+
+Some days are hard, but practice makes it easier.

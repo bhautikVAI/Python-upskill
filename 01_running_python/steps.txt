@@ -1,0 +1,50 @@
+Steps I followed (Windows, PowerShell)
+--------------------------------------
+
+1. Make a new venv
+   python -m venv venv
+
+2. Activate it
+   venv\Scripts\activate
+   (if PowerShell blocks it run this one time:
+    Set-ExecutionPolicy -Scope CurrentUser RemoteSigned)
+
+3. Install one package
+   pip install colorama
+
+4. Save the installed packages to a file
+   pip freeze > requirements.txt
+
+5. Delete the venv and build it again only from the file
+   deactivate
+   Remove-Item -Recurse -Force venv
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+
+6. Run the script
+   python hello.py
+
+   When I ran hello.py WITHOUT activating the venv I got:
+     ModuleNotFoundError: No module named 'colorama'
+   because colorama is installed only inside the venv, not in the main python.
+
+
+Why every project gets its own venv
+-----------------------------------
+- Every project can have its own package versions. Project A can use
+  version 1 of a package and project B can use version 2, they don't break each other.
+- I don't install random things into my main python install.
+- requirements.txt is like a list of ingredients. Anyone (or me on a new laptop)
+  can make the same environment again with one command.
+- The venv folder itself is not shared (it is big and has my local paths),
+  only requirements.txt is shared.
+
+
+Other things I tried
+--------------------
+python                -> opens the REPL, good for testing small things (exit() to close)
+                         (my REPL session is in repl_notes.txt)
+python hello.py       -> runs a script
+pip list              -> shows installed packages
+where python          -> shows which python is being used (cmd)

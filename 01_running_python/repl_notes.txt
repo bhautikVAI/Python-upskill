@@ -1,0 +1,35 @@
+The REPL (Read - Eval - Print - Loop)
+-------------------------------------
+Type "python" in the terminal (with the venv active) to open it.
+It runs one line at a time and shows the result right away.
+Good for quick tests before I put code in a .py file.
+
+>>> 2 + 3
+5
+>>> 10 / 3
+3.3333333333333335
+>>> 10 // 3
+3
+>>> type(3.5)
+<class 'float'>
+>>> name = "python"
+>>> name.upper()
+'PYTHON'
+>>> len(name)
+6
+>>> import sys
+>>> sys.prefix
+'D:\\vue\\Python-DEMO\\01_running_python\\venv'
+>>> import colorama
+>>> colorama.__version__
+'0.4.6'
+>>> help(len)          (shows the docs of a function, press q to close)
+>>> exit()
+
+Things I noticed:
+- In the REPL I don't need print(), it shows the value by itself.
+  In a .py file nothing is shown unless I use print().
+- Strings are shown with quotes in the REPL ('PYTHON'), that's the repr of the value.
+- sys.prefix shows the venv folder, so the REPL is using the venv python.
+- REPL code is gone when I close it. Anything I want to keep goes in a .py file
+  and I run it with:  python hello.py

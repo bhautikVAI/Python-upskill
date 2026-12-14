@@ -1,0 +1,24 @@
+# Virtual environments (rebuild them from requirements.txt)
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+
+# Files the scripts create when you run them
+# topic 9: word_counter.py writes <name>_result.txt next to the input file
+*_result.txt
+# topic 19: make_log.py writes big.log (20 MB to 1 GB)
+big.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
